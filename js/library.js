@@ -1,4 +1,4 @@
-const { users, files } = libraryContent;
+const { profile, projects = [], users, files } = libraryContent;
 const userNames = new Map(users.map((user) => [user.id, user.name]));
 const filesByLink = new Map();
 const filters = document.querySelector("#filters");
@@ -18,6 +18,74 @@ const readerContent = document.querySelector("#reader-content");
 const textExtensions = new Set(["txt", "md", "log", "csv", "json", "yaml", "yml", "ini", "sh", "py", "c", "cpp", "h", "hpp"]);
 let previewRequest;
 
+if (profile?.name) {
+    document.querySelector("#profile-name").textContent = `Hi, I’m ${profile.name}.`;
+    document.title = `${profile.name} | HEHE lab`;
+}
+if (profile?.intro) {
+    const profileIntro = document.querySelector("#profile-intro");
+    profileIntro.textContent = profile.intro;
+    profileIntro.hidden = false;
+}
+if (profile?.focus) {
+    const focus = document.querySelector("#profile-focus");
+    focus.textContent = profile.focus;
+    focus.hidden = false;
+}
+if (profile?.visual?.path) {
+    const figure = document.querySelector("#profile-visual");
+    const image = document.querySelector("#profile-image");
+    const caption = document.querySelector("#profile-caption");
+    caption.textContent = profile.visual.caption || "";
+    caption.hidden = !profile.visual.caption;
+    image.addEventListener("error", () => { figure.hidden = true; }, { once: true });
+    image.src = profile.visual.path;
+    image.alt = profile.visual.alt || "";
+    figure.hidden = false;
+}
+if (profile?.github) {
+    const github = document.querySelector("#profile-github");
+    github.href = profile.github;
+    github.hidden = false;
+    const repositories = document.querySelector("#github-repositories");
+    const repositoriesUrl = new URL(profile.github);
+    repositoriesUrl.searchParams.set("tab", "repositories");
+    repositories.href = repositoriesUrl;
+    repositories.hidden = false;
+}
+
+const projectList = document.querySelector("#project-list");
+const projectTemplate = document.querySelector("#project-template");
+for (const project of projects) {
+    const card = projectTemplate.content.cloneNode(true);
+    card.firstElementChild.classList.toggle("is-featured", Boolean(project.featured));
+    card.querySelector("h3").textContent = project.title;
+    const tools = card.querySelector(".project-tools");
+    tools.textContent = project.tools || "";
+    tools.hidden = !project.tools;
+    const summary = card.querySelector(".project-summary");
+    summary.textContent = project.summary || "";
+    summary.hidden = !project.summary;
+    const link = card.querySelector(".project-link");
+    link.href = project.url;
+    link.setAttribute("aria-label", `View repository for ${project.title}`);
+    projectList.append(card);
+}
+document.querySelector("#projects").hidden = projects.length === 0;
+document.querySelector("#projects-nav").hidden = projects.length === 0;
+document.querySelector("#hero-projects").hidden = projects.length === 0;
+
+const navigation = document.querySelectorAll(".nav-link");
+function markCurrentSection() {
+    const current = [...navigation].find((link) => !link.hidden && link.hash === location.hash) || navigation[0];
+    for (const link of navigation) {
+        if (link === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+    }
+}
+window.addEventListener("hashchange", markCurrentSection);
+markCurrentSection();
+
 for (const user of users) {
     userFilter.add(new Option(user.name, user.id));
 }
@@ -32,7 +100,11 @@ for (const file of files) {
     const download = fragment.querySelector("[download]");
 
     fragment.querySelector("h3").textContent = title;
-    fragment.querySelector(".file-name").textContent = [filename, owner].filter(Boolean).join(" · ");
+    const summary = fragment.querySelector(".file-summary");
+    summary.textContent = file.summary || "";
+    summary.hidden = !file.summary;
+    const rowOwner = users.length > 1 ? owner : "";
+    fragment.querySelector(".file-name").textContent = [filename, rowOwner].filter(Boolean).join(" · ");
 
     // Encode each segment so spaces, Unicode and filename punctuation work.
     const url = file.path.split("/").map(encodeURIComponent).join("/");
@@ -48,7 +120,7 @@ for (const file of files) {
         filename,
         title,
         user: file.user,
-        searchableText: `${title} ${filename} ${owner}`.toLowerCase(),
+        searchableText: `${title} ${filename} ${owner} ${file.summary || ""}`.toLowerCase(),
         canPreview: textExtensions.has(extension)
     });
     list.append(fragment);

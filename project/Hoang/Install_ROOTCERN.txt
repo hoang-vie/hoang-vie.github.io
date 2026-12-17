@@ -1,0 +1,32 @@
+Easy way: Install ROOT from a precompiled package
+Go to the ROOT releases page:
+ROOT Releases
+Choose a ROOT version that matches your Ubuntu distribution.
+
+For example, for Ubuntu 24.04:
+
+https://root.cern/download/root_v6.40.02.Linux-ubuntu24.04-x86_64-gcc13.3.tar.gz
+
+Then open a terminal and run:
+
+# Download the package
+wget https://root.cern/download/root_v6.40.02.Linux-ubuntu24.04-x86_64-gcc13.3.tar.gz
+
+# Extract it
+tar xvfz root_v6.40.02.Linux-ubuntu24.04-x86_64-gcc13.3.tar.gz
+
+# Enter the ROOT directory
+cd root
+
+# Set up the ROOT environment
+source bin/thisroot.sh
+
+That's it! ROOT is now ready to use.
+
+To verify the installation:
+
+root --version
+
+or simply start ROOT with:
+
+root

@@ -13,7 +13,7 @@ START:
        // Stop WSL completely to release the file lock on the virtual disk.
     3. diskpart
        // Open the Windows deep-level disk management tool.
-    4. select vdisk file="C:\Users\...\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu...\LocalState\ext4.vhdx"
+    4. select vdisk file="D:\FORBID\WSL\Ubuntu\ext4.vhdx"
        // NOTE: Please replace this with your exact file path.
     5. attach vdisk readonly
        // Mount the disk in read-only mode to prevent data corruption during the compaction process.

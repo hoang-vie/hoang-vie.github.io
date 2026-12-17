@@ -4,35 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0f2236">
-    <title>HEHE lab | Install &amp; Setup Notes</title>
+    <title>Hoang | HEHE lab</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="js/content.js" defer></script>
     <script src="js/library.js" defer></script>
 </head>
 <body>
-    <aside class="sidebar">
-        <a class="brand" href="./">
-            <span class="brand-icon" aria-hidden="true"><span class="icon icon-file"></span></span>
-            HEHE lab
-        </a>
-        <nav aria-label="Documentation">
-            <a class="nav-link" href="#files" aria-current="page">
-                <span class="icon icon-folder" aria-hidden="true"></span>
-                Setup notes
+    <a class="skip-link" href="#about">Skip to content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./">
+                <span class="brand-mark" aria-hidden="true">H</span>
+                <span>HEHE <strong>lab</strong></span>
             </a>
-        </nav>
-    </aside>
+            <nav aria-label="Main navigation">
+                <a class="nav-link" href="#about" aria-current="location">About</a>
+                <a class="nav-link" href="#projects" id="projects-nav" hidden>Projects</a>
+                <a class="nav-link" href="#files">Setup notes</a>
+            </nav>
+            <a id="profile-github" class="github-link" hidden>GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
 
     <main class="main">
         <div class="workspace">
-            <header class="hero">
-                <h1>Install &amp;<br><span>Setup Notes</span></h1>
-            </header>
+            <section class="hero" id="about" aria-labelledby="profile-name">
+                <div class="hero-copy">
+                    <h1 id="profile-name">HEHE lab</h1>
+                    <p id="profile-focus" hidden></p>
+                    <p id="profile-intro" hidden></p>
+                    <a class="hero-link" href="#projects" id="hero-projects" hidden>Explore projects <span aria-hidden="true">→</span></a>
+                </div>
+                <figure id="profile-visual" class="hero-visual" hidden>
+                    <img id="profile-image" width="1200" height="800" alt="" fetchpriority="high">
+                    <figcaption id="profile-caption" hidden></figcaption>
+                </figure>
+            </section>
 
-            <section id="files" aria-labelledby="files-heading">
+            <section class="portfolio-section" id="projects" aria-labelledby="projects-heading" hidden>
+                <div class="section-header">
+                    <h2 class="section-title" id="projects-heading">Public projects</h2>
+                    <a class="section-link" id="github-repositories" hidden>All on GitHub <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="projects-grid" id="project-list"></div>
+            </section>
+
+            <section class="portfolio-section" id="files" aria-labelledby="files-heading">
                 <div class="file-toolbar">
                     <div class="file-heading">
-                        <h2 id="files-heading">All files</h2>
+                        <h2 class="section-title" id="files-heading">Install &amp; Setup Notes</h2>
                         <span class="file-count" id="file-count" role="status"></span>
                     </div>
                     <div class="filters" id="filters" hidden>
@@ -52,11 +72,21 @@
         </div>
     </main>
 
+    <template id="project-template">
+        <article class="project-card">
+            <p class="project-tools" hidden></p>
+            <h3></h3>
+            <p class="project-summary" hidden></p>
+            <a class="project-link">View repository <span aria-hidden="true">↗</span></a>
+        </article>
+    </template>
+
     <template id="file-template">
         <li class="file-row">
             <span class="file-icon" aria-hidden="true"><span class="icon icon-file"></span></span>
             <div class="file-info">
                 <h3></h3>
+                <p class="file-summary" hidden></p>
                 <p class="file-name"></p>
             </div>
             <div class="file-actions">
