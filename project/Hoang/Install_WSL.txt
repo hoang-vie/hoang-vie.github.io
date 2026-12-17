@@ -1,0 +1,109 @@
+Install WSL 2 and Ubuntu on Windows
+===================================
+
+This guide uses Windows 11 or Windows 10 version 2004 (build 19041) or later.
+
+1. Install WSL 2 and Ubuntu
+---------------------------
+
+Option A — Install with PowerShell (recommended)
+
+Open Windows Terminal or PowerShell as administrator and run:
+
+    wsl --install -d Ubuntu
+
+Restart Windows, then continue to step 2. If Ubuntu is already installed,
+skip to step 2 or verify the existing installation in step 3.
+
+Option B — Install manually using Windows Features
+
+1. Open Control Panel > Programs and Features > Turn Windows features on
+   or off. Enable Virtual Machine Platform and Windows Subsystem for Linux.
+2. Select OK and restart Windows.
+3. Open the Microsoft Learn manual installation guide linked below. In
+   step 4 of that guide, download and run the WSL 2 kernel update package
+   for your system architecture (x64 or ARM64).
+4. Open PowerShell and run:
+
+       wsl --set-default-version 2
+
+5. Install Ubuntu from the Microsoft Store, then continue to step 2.
+
+
+2. Set up Ubuntu on first launch
+--------------------------------
+
+Open Ubuntu from the Windows Start menu. Wait for it to finish setting up,
+then choose a Linux username and password. The terminal leaves the password
+field visually blank as you type. Press Enter when finished.
+
+In the Ubuntu terminal, update the package lists and installed packages:
+
+    sudo apt update
+    sudo apt upgrade
+
+
+3. Verify WSL 2
+---------------
+
+Back in Windows PowerShell, run:
+
+    wsl --list --verbose
+
+Find your Ubuntu entry. The VERSION column should show 2. Either Running
+or Stopped is normal, depending on whether Ubuntu is open.
+
+If the VERSION column shows 1, replace Ubuntu below with the exact NAME
+shown in your list. Back up any important files before converting an
+existing distribution.
+
+    wsl --set-version Ubuntu 2
+    wsl --list --verbose
+
+To reopen the distribution from PowerShell, use its exact NAME from the
+list. For example:
+
+    wsl -d Ubuntu
+
+
+4. Troubleshooting
+------------------
+
+Install stuck at 0.0%
+    In PowerShell, try downloading Ubuntu directly:
+
+        wsl --install --web-download -d Ubuntu
+
+Error 0x80370102 or 0x8007019e
+    In Control Panel, open Programs and Features, then select
+    Turn Windows features on or off. In the Windows Features dialog, check:
+
+        Virtual Machine Platform
+        Windows Subsystem for Linux
+
+    Select OK and restart Windows. If 0x80370102 persists, check that
+    hardware virtualization is enabled in your computer's UEFI/BIOS.
+
+WSL update required
+    In PowerShell, run:
+
+        wsl --update
+
+On older Windows builds, check the version and architecture requirements
+in Microsoft's manual installation guide before using Option B.
+
+
+Microsoft Learn
+---------------
+
+Installation
+https://learn.microsoft.com/en-us/windows/wsl/install
+
+Command reference
+https://learn.microsoft.com/en-us/windows/wsl/basic-commands
+
+Manual installation for older builds
+https://learn.microsoft.com/en-us/windows/wsl/install-manual
+
+Troubleshooting
+https://learn.microsoft.com/en-us/windows/wsl/troubleshooting
