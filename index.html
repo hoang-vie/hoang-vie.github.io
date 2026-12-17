@@ -2,161 +2,89 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>H & S Lab — Home</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0f2236">
+    <title>HEHE lab | Install &amp; Setup Notes</title>
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/content.js" defer></script>
+    <script src="js/library.js" defer></script>
 </head>
 <body>
+    <aside class="sidebar">
+        <a class="brand" href="./">
+            <span class="brand-icon" aria-hidden="true"><span class="icon icon-file"></span></span>
+            HEHE lab
+        </a>
+        <nav aria-label="Documentation">
+            <a class="nav-link" href="#files" aria-current="page">
+                <span class="icon icon-folder" aria-hidden="true"></span>
+                Setup notes
+            </a>
+        </nav>
+    </aside>
 
-<!-- ── Sidebar ── -->
-<button class="mob-btn" onclick="toggleMob()">menu</button>
+    <main class="main">
+        <div class="workspace">
+            <header class="hero">
+                <h1>Install &amp;<br><span>Setup Notes</span></h1>
+            </header>
 
-<nav class="sidebar" id="sidebar">
-    <div class="brand">
-        <a href="index.html" class="brand-name">H <span>&</span> S Lab</a>
-        <div class="brand-tagline">research portfolio</div>
-    </div>
-
-    <div class="nav-section">
-        <div class="nav-label">Menu</div>
-
-        <div class="nav-item active" onclick="goSection('home', this)">Home</div>
-
-        <div class="nav-item" onclick="toggleSub('sub-h', this)">
-            Hoang Nguyen <span class="nav-chevron">▶</span>
-        </div>
-        <div class="nav-sub" id="sub-h">
-            <a class="nav-sub-item" href="pages/hoang.html">Profile</a>
-            <a class="nav-sub-item" href="pages/hoang.html#projects">Projects</a>
-            <a class="nav-sub-item" href="pages/hoang.html#files">Files</a>
-        </div>
-
-        <div class="nav-item" onclick="toggleSub('sub-s', this)">
-            Sang Truong <span class="nav-chevron">▶</span>
-        </div>
-        <div class="nav-sub" id="sub-s">
-            <a class="nav-sub-item" href="pages/sang.html">Profile</a>
-            <a class="nav-sub-item" href="pages/sang.html#projects">Projects</a>
-            <a class="nav-sub-item" href="pages/sang.html#files">Files</a>
-        </div>
-
-        <div class="nav-item" onclick="goSection('gallery', this)">Gallery</div>
-        <div class="nav-item" onclick="goSection('contact', this)">Contact</div>
-    </div>
-
-    <div class="sidebar-foot">
-        <span class="live-dot"></span> GitHub Pages
-    </div>
-</nav>
-
-<!-- ── Main ── -->
-<main class="main">
-
-    <!-- HOME -->
-    <section id="home" class="page active">
-        <div class="kicker">Welcome</div>
-        <h1 class="page-title">H & S <em>Research</em><br>Laboratory</h1>
-        <p class="page-desc">A public archive of source code, design documents and experimental results by Hoang Nguyen & Sang Truong.</p>
-
-        <div class="stat-row">
-            <div class="stat-box">
-                <div class="stat-num">04</div>
-                <div class="stat-lbl">Projects</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-num">02</div>
-                <div class="stat-lbl">Members</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-num">2025</div>
-                <div class="stat-lbl">Active since</div>
-            </div>
-        </div>
-
-        <div class="section-label">Recent activity</div>
-        <div class="timeline">
-            <div class="tl-item">
-                <div class="tl-date">Jun 2025</div>
-                <div>
-                    <div class="tl-title">OpenSCAD geometry refactor</div>
-                    <div class="tl-desc">Migrated optical component model from cylinder to cube geometry. Improved light capture efficiency.</div>
+            <section id="files" aria-labelledby="files-heading">
+                <div class="file-toolbar">
+                    <div class="file-heading">
+                        <h2 id="files-heading">All files</h2>
+                        <span class="file-count" id="file-count" role="status"></span>
+                    </div>
+                    <div class="filters" id="filters" hidden>
+                        <select id="user-filter" aria-label="Filter by contributor" hidden>
+                            <option value="">All contributors</option>
+                        </select>
+                        <div class="search">
+                            <span class="icon icon-search" aria-hidden="true"></span>
+                            <input type="search" id="search" placeholder="Search files…" aria-label="Search files">
+                        </div>
+                    </div>
                 </div>
+                <ul class="file-list" id="file-list" hidden></ul>
+                <p class="empty" id="empty" hidden></p>
+                <noscript><p class="empty">Enable JavaScript to browse the file library.</p></noscript>
+            </section>
+        </div>
+    </main>
+
+    <template id="file-template">
+        <li class="file-row">
+            <span class="file-icon" aria-hidden="true"><span class="icon icon-file"></span></span>
+            <div class="file-info">
+                <h3></h3>
+                <p class="file-name"></p>
             </div>
-            <div class="tl-item">
-                <div class="tl-date">May 2025</div>
-                <div>
-                    <div class="tl-title">Neural network architecture trials</div>
-                    <div class="tl-desc">Tested 3 hidden-layer configurations with supervised dataset. Benchmarking activation functions.</div>
-                </div>
+            <div class="file-actions">
+                <a class="view-link" data-view>View</a>
+                <a class="download-link" download>
+                    <span class="icon icon-download" aria-hidden="true">↓</span>
+                </a>
             </div>
-            <div class="tl-item">
-                <div class="tl-date">Apr 2025</div>
-                <div>
-                    <div class="tl-title">ROOT histogram pipeline complete</div>
-                    <div class="tl-desc">Completed h_sampic extraction and multi-layer histogram rendering with custom TLegend.</div>
-                </div>
+        </li>
+    </template>
+
+    <dialog class="reader" id="reader" aria-labelledby="reader-title" aria-describedby="reader-filename">
+        <div class="reader-header">
+            <div class="reader-heading">
+                <h2 id="reader-title"></h2>
+                <p id="reader-filename"></p>
+            </div>
+            <div class="reader-actions">
+                <a id="reader-download" class="download-link" download aria-label="Download file">
+                    <span class="icon icon-download" aria-hidden="true">↓</span>
+                </a>
+                <form method="dialog">
+                    <button class="reader-close" aria-label="Close preview" autofocus>×</button>
+                </form>
             </div>
         </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section id="gallery" class="page">
-        <div class="kicker">Media</div>
-        <h1 class="page-title">Gallery &<br><em>Results</em></h1>
-        <p class="page-desc">Experiment photos, result charts and lab equipment images. All images are stored in the repository under <code style="font-family:var(--mono);font-size:0.85em;">images/</code>.</p>
-
-        <div class="section-label">Images</div>
-        <div class="gallery">
-            <!-- To add an image: <div class="gal-item"><img src="images/your_file.png" alt="description"></div> -->
-            <div class="gal-item"><div class="gal-placeholder">histogram_result.png</div></div>
-            <div class="gal-item"><div class="gal-placeholder">scad_housing_v2.png</div></div>
-            <div class="gal-item"><div class="gal-placeholder">pcb_layout.png</div></div>
-            <div class="gal-item"><div class="gal-placeholder">nn_loss_curve.png</div></div>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="page">
-        <div class="kicker">Contact</div>
-        <h1 class="page-title">Get In<br><em>Touch</em></h1>
-        <p class="page-desc">All code contributions and bug reports via Pull Request on GitHub. We are open to technical collaboration and discussion.</p>
-
-        <div class="section-label">Channels</div>
-        <div class="contact-grid">
-            <div class="contact-card">
-                <div class="contact-ico">gh</div>
-                <div>
-                    <div class="contact-lbl">GitHub</div>
-                    <div class="contact-val">github.com/hslabs</div>
-                </div>
-            </div>
-            <div class="contact-card">
-                <div class="contact-ico">@</div>
-                <div>
-                    <div class="contact-lbl">Email</div>
-                    <div class="contact-val">hslabs@example.com</div>
-                </div>
-            </div>
-            <div class="contact-card">
-                <div class="contact-ico">pr</div>
-                <div>
-                    <div class="contact-lbl">Pull Requests</div>
-                    <div class="contact-val">Always welcome</div>
-                </div>
-            </div>
-            <div class="contact-card">
-                <div class="contact-ico">!</div>
-                <div>
-                    <div class="contact-lbl">Issues & Bugs</div>
-                    <div class="contact-val">GitHub Issues</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-</main>
-
-<script src="js/nav.js"></script>
+        <p class="reader-status" id="reader-status" role="status"></p>
+        <pre class="reader-content" id="reader-content" tabindex="0" aria-label="File contents" hidden></pre>
+    </dialog>
 </body>
 </html>

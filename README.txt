@@ -1,87 +1,38 @@
-# H & S Lab — Portfolio Site
+# HEHE lab
 
-Static site hosted on **GitHub Pages**. No build step required.
+A static documentation template for GitHub Pages using HTML, CSS and
+JavaScript. To preview it locally, run `python3 -m http.server 8000`
+from the repository root and open http://localhost:8000.
 
-## Folder structure
+## Add a file
 
-```
-/
-├── index.html            ← Home · Gallery · Contact
-├── css/
-│   └── style.css         ← ALL styles (colours, layout, components)
-├── js/
-│   └── nav.js            ← Sidebar toggle, tab switching, URL hash
-├── pages/
-│   ├── hoang.html        ← Hoang: Profile / Projects / Files (tabbed)
-│   ├── sang.html         ← Sang:  Profile / Projects / Files (tabbed)
-│   └── _sidebar.html     ← Reference snippet — NOT a real page
-└── images/               ← Drop images here, then link them in HTML
-```
+1. Put the file in `project/`, for example `project/Setup/Docker.txt`.
+2. Add an item to `files` in `js/content.js`:
 
----
+   { path: "project/Setup/Docker.txt", title: "Docker Setup" }
 
-## How to add a project card
+Use a repository-relative path without a leading slash. The title is optional
+and defaults to the filename. The list follows the order in the array. The
+site previews text files inline. For other types, View opens the original file.
 
-Open the relevant `pages/hoang.html` or `pages/sang.html`, find the
-`<!-- Tab: Projects -->` section and copy-paste a `.card` block:
+## Add a user
 
-```html
-<div class="card">
-    <div class="card-tag">Language · Tool</div>
-    <div class="card-title">Your project title</div>
-    <div class="card-desc">Short description of the project.</div>
-    <div class="card-footer">
-        <div class="card-status">
-            <span class="dot-status dot-active"></span> In progress
-            <!-- or dot-done for completed -->
-        </div>
-        <div class="card-year">2025</div>
-    </div>
-</div>
-```
+1. Add an item to `users` in `js/content.js`:
 
----
+   { id: "alex", name: "Alex" }
 
-## How to add a file entry
+2. Add the user's ID to any file they own:
 
-In the `<!-- Tab: Files -->` section, add a `.file-row`:
+   { path: "project/Setup/Docker.txt", title: "Docker Setup", user: "alex" }
 
-```html
-<div class="file-row">
-    <span class="file-type">.py</span>
-    <span class="file-name">your_script.py</span>
-    <span class="file-desc">What the file does</span>
-    <a class="file-link" href="../code/hoang/your_script.py">View</a>
-</div>
-```
+IDs must be unique. Files without a user remain visible under All contributors.
+The contributor filter appears automatically when two or more users are configured.
 
-Push the actual file to the repo at the path used in `href`.
+## Reuse this template
 
----
+Edit the arrays in `js/content.js`. An empty `files` array displays an empty
+library. Edit the site title and heading in `index.html`, and the palette in
+`css/style.css`.
 
-## How to add a gallery image
-
-1. Place the image in `/images/your_photo.png`
-2. In `index.html`, find the `<!-- GALLERY -->` section and add:
-
-```html
-<div class="gal-item">
-    <img src="images/your_photo.png" alt="Description">
-</div>
-```
-
----
-
-## How to change colours
-
-All colours are CSS variables at the top of `css/style.css` under `:root { }`.
-Edit that block only — nothing else needs to change.
-
----
-
-## Deploying to GitHub Pages
-
-1. Push all files to the `main` (or `gh-pages`) branch
-2. Go to **Settings → Pages → Source → Deploy from branch**
-3. Select the branch and `/ (root)` folder
-4. Your site will be live at `https://<username>.github.io/<repo>/`
+Publish from the branch root in GitHub Pages settings. The site uses relative
+paths so it also works under a repository subdirectory.
